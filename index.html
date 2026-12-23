@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="robots" content="noindex">
+<meta name="description" content="Interactive CV of Mehmet Çetinkaya, 3D Artist and Technical Artist for mobile games. Rotate the 3D pilots, karts and track props from his games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mehmetrooki.github.io/cv/">
+<meta property="og:title" content="Mehmet Çetinkaya · 3D Artist &amp; Technical Artist">
+<meta property="og:description" content="Interactive CV: rotate the 3D pilots, karts and track props from my games.">
+<meta property="og:image" content="https://mehmetrooki.github.io/cv/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mehmet Çetinkaya CV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Titan+One&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: a casual-game screen. Royal-blue sky, a HUD row of counters, then chunky white panels with a bottom ledge,
+   juicy buttons, quest rows and level badges. One committed look, so a single theme with every colour set explicitly. */
+:root {
+  color-scheme: light;
+  --sky: #2b39cf;       /* royal blue */
+  --sky2: #6a2fd9;      /* violet */
+  --navy: #171a4a;      /* ink and board */
+  --card: #f7f8ff;
+  --card-ledge: #b9c0ee;
+  --muted: #555a8c;
+  --line: #dde2fb;
+  --on-sky: #ffffff;
+  --on-sky-soft: #d5daff;
+  --gold: #ffd23f;  --gold-d: #d48f00;
+  --green: #22a744; --green-l: #37c659; --green-d: #136f2b;
+  --pink: #ff4f9a;  --cyan: #29c5f6;
+  --display: "Lilita One", "Titan One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;   /* Titan One only supplies the Turkish letters Lilita One lacks */
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box }
+body { margin: 0; color: var(--navy); font: 700 1rem/1.5 var(--body);
+  background: var(--sky);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.09) 2px, transparent 2.5px), linear-gradient(170deg, var(--sky) 0%, var(--sky2) 100%);
+  background-size: 28px 28px, 100% 100%; background-attachment: scroll, fixed }
+.wrap { max-width: 66rem; margin: 0 auto; padding-block: 1.25rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2.5rem }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.05 }
+h1 { font-size: clamp(2.7rem, 8vw, 4.8rem); color: var(--on-sky); text-shadow: 0 0.07em 0 var(--navy) }
+h2 { font-size: 1.9rem; color: var(--on-sky); text-shadow: 0 3px 0 var(--navy) }
+h3 { font-size: 1.45rem; color: var(--navy) }
+p { margin: 0 }
+a { color: var(--sky) }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+button { font: inherit; color: inherit; cursor: pointer }
+.label { font: 900 0.74rem/1.3 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.num { font-variant-numeric: tabular-nums }
+
+/* panels: white card with a ledge, like a game popup */
+.card { background: var(--card); border-radius: 22px; box-shadow: 0 6px 0 var(--card-ledge), 0 14px 24px rgba(23,26,74,0.28) }
+
+/* segmented pills */
+.seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--navy) }
+.seg button { border: 0; background: transparent; color: var(--on-sky-soft); padding: 0.28rem 0.8rem; border-radius: 999px; font-weight: 900; font-size: 0.82rem }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--gold); color: var(--navy); box-shadow: inset 0 -3px 0 var(--gold-d) }
+
+/* juicy buttons */
+.btn { display: inline-block; padding: 0.55rem 1rem 0.65rem; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 0.95rem;
+  background: #ffffff; color: var(--navy); box-shadow: inset 0 -4px 0 var(--card-ledge), 0 3px 0 rgba(23,26,74,0.35); transition: transform 0.08s }
+.btn:hover { transform: translateY(-1px) }
+.btn:active { transform: translateY(2px) }
+.btn.main { background: linear-gradient(var(--green-l), var(--green)); color: #ffffff; text-shadow: 0 2px 0 var(--green-d); box-shadow: inset 0 -4px 0 var(--green-d), 0 3px 0 rgba(23,26,74,0.35) }
+.btn.gold { background: var(--gold); box-shadow: inset 0 -4px 0 var(--gold-d), 0 3px 0 rgba(23,26,74,0.35) }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem }
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap }
+.bar .label { color: var(--on-sky-soft) }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: stretch }
+.who { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; color: var(--on-sky) }
+.role { font: 400 1.35rem/1.25 var(--display); color: var(--gold); text-shadow: 0 2px 0 var(--navy) }
+.sum { max-width: 34rem; font-size: 1.08rem; color: var(--on-sky) }
+.nb { white-space: nowrap }
+.contact { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto }
+.pill { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--navy); color: var(--on-sky); border-radius: 999px; padding: 0.3rem 0.4rem 0.3rem 0.9rem; font-weight: 800; font-size: 0.92rem }
+.pill.plain { padding-right: 0.9rem }
+.copy { border: 0; background: var(--gold); color: var(--navy); border-radius: 999px; padding: 0.12rem 0.6rem; font-weight: 900; font-size: 0.74rem; box-shadow: inset 0 -2px 0 var(--gold-d) }
+
+/* showcase board: models from my games, browsed by category */
+.vp { position: relative; background: var(--navy); border-radius: 22px; border: 5px solid #ffffff; box-shadow: 0 6px 0 var(--card-ledge), 0 14px 24px rgba(23,26,74,0.28); min-height: 22rem; overflow: hidden; display: flex; flex-direction: column; color: var(--on-sky) }
+.vp-top, .vp-bot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0.7rem }
+.vp-top { justify-content: center }
+.vp .seg { background: #2a2e6e; flex-wrap: wrap; justify-content: center; border-radius: 16px }
+.stage { position: relative; flex: 1; min-height: 17rem; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, #4a50c4 0%, #262a70 45%, var(--navy) 80%) }
+.stage img { display: block; max-width: 74%; max-height: 16rem; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.45)) }
+.stage img.wide { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; filter: none }
+.stage model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; --progress-bar-color: var(--gold) }
+.sprite { width: 256px; height: 256px; background-repeat: no-repeat; background-size: 2304px 256px; animation: walk 0.9s steps(9) infinite }
+@keyframes walk { to { background-position: -2304px 0 } }
+@media (prefers-reduced-motion: reduce) { .sprite { animation: none } }
+.arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 0; padding: 0 0 0.25rem; background: var(--gold); color: var(--navy); font: 900 1.6rem/1 var(--body); box-shadow: inset 0 -4px 0 var(--gold-d), 0 3px 0 rgba(0,0,0,0.45) }
+.arrow.prev { left: 0.6rem } .arrow.next { right: 0.6rem }
+.arrow:active { translate: 0 calc(-50% + 2px) }
+.vp-bot b { font: 900 1.05rem var(--body); margin-right: 0.4rem }
+.vp-bot .from { color: var(--on-sky-soft); font-size: 0.84rem }
+.count { background: #2a2e6e; border-radius: 999px; padding: 0.1rem 0.7rem; font-weight: 900; font-size: 0.82rem; color: var(--gold) }
+
+/* HUD counters */
+.hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem }
+.hud div { display: flex; align-items: center; gap: 0.7rem; background: var(--navy); border-radius: 18px; padding: 0.6rem 0.9rem; color: var(--on-sky-soft); font-size: 0.9rem; line-height: 1.25; min-width: 0 }
+.hud b { font: 400 1.9rem/1 var(--display); color: var(--gold) }
+.hud div:nth-child(2) b { color: var(--cyan) } .hud div:nth-child(3) b { color: var(--pink) } .hud div:nth-child(4) b { color: var(--green-l) }
+
+/* sections */
+.sec { display: flex; flex-direction: column; gap: 1rem }
+.sec > header { display: flex; flex-direction: column; gap: 0.3rem }
+.note { color: var(--on-sky-soft); max-width: 40rem }
+.card .note { color: var(--muted) }
+
+/* quest rows */
+.match { overflow: hidden }
+.match button { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) minmax(0, 1.25fr) 7.5rem; gap: 0.4rem 1rem; width: 100%; text-align: left; border: 0; background: transparent; padding: 0.8rem 1.1rem; align-items: center }
+.match button + button { border-top: 2px solid var(--line) }
+.match button:hover, .match button[aria-pressed="true"] { background: #e9edff }
+.tick { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--green); color: #ffffff; display: grid; place-items: center; font-weight: 900; box-shadow: inset 0 -3px 0 var(--green-d) }
+.match .ask { color: var(--muted) }
+.match .ev { font-weight: 800 }
+.match .go { justify-self: end; background: var(--gold); border-radius: 999px; padding: 0.15rem 0.65rem; font-weight: 900; font-size: 0.76rem; white-space: nowrap; box-shadow: inset 0 -2px 0 var(--gold-d) }
+.hit { outline: 4px solid var(--gold); outline-offset: 4px }
+
+/* experience: levels, newest on top */
+.xp { display: flex; flex-direction: column; gap: 0.9rem }
+.xp article { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.2rem; align-items: center; scroll-margin-top: 1.5rem }
+.lv { font-weight: 400; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--gold); box-shadow: inset 0 -5px 0 var(--gold-d); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; font-family: var(--display) }
+.lv small { font: 900 0.62rem var(--body); letter-spacing: 0.08em }
+.lv span { font-size: 1.7rem }
+.xp .body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0 }
+.xp .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem }
+.xp .co { color: var(--sky); font-weight: 900 }
+.yr { background: var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.8rem; font-weight: 900; color: var(--muted) }
+
+/* games */
+.games { display: flex; flex-direction: column; gap: 1.2rem }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; padding: 1.2rem; scroll-margin-top: 1.5rem }
+.shot { position: relative; display: block; border-radius: 16px; overflow: hidden; align-self: start; aspect-ratio: 16 / 9; max-width: 100%; background: var(--navy); border: 4px solid var(--navy) }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block }
+.shot .play { position: absolute; inset: 0; display: grid; place-items: center }
+.shot .play span { background: linear-gradient(var(--green-l), var(--green)); color: #ffffff; text-shadow: 0 2px 0 var(--green-d); font: 400 1.15rem var(--display); padding: 0.6rem 1.2rem 0.7rem; border-radius: 999px; box-shadow: inset 0 -4px 0 var(--green-d), 0 4px 0 rgba(0,0,0,0.4) }
+.pinfo { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0 }
+.facts span { background: var(--line); border-radius: 999px; padding: 0.1rem 0.65rem; font-size: 0.8rem; font-weight: 800; color: var(--muted) }
+.tabs { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start }
+.tabpanel { display: flex; flex-direction: column; gap: 0.6rem }
+.tabpanel ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.2rem }
+.print-only { display: none }
+
+/* skills + education */
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.2rem; align-items: start }
+.stack { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.2rem; scroll-margin-top: 1.5rem }
+.stack h2 { color: var(--navy); text-shadow: none; font-size: 1.6rem }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0.4rem 0 0; padding: 0 }
+.chips li { border-radius: 12px; padding: 0.3rem 0.75rem 0.4rem; font-weight: 900; font-size: 0.92rem; color: var(--navy); background: var(--gold); box-shadow: inset 0 -3px 0 rgba(23,26,74,0.2) }
+.chips li:nth-child(4n+2) { background: #8fe3ff } .chips li:nth-child(4n+3) { background: #ffb3d4 } .chips li:nth-child(4n+4) { background: #a4eab2 }
+.strong { font-weight: 900 }
+
+@media screen and (max-width: 760px) {
+  .hero, .proj, .two { grid-template-columns: minmax(0, 1fr) }
+  .hud { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .match button { grid-template-columns: 1.9rem minmax(0, 1fr) }
+  .match .ev, .match .go { grid-column: 2; justify-self: start }
+  .xp article { grid-template-columns: 3.4rem minmax(0, 1fr); padding: 0.9rem }
+  .lv { width: 3.4rem; height: 3.4rem } .lv span { font-size: 1.35rem }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+
+@media print {
+  @page { size: A4; margin: 9mm 10mm }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  html { font-size: 9pt }
+  body { background: #ffffff; line-height: 1.36; font-weight: 600 }
+  .wrap { gap: 0.85rem; padding: 0; max-width: none }
+  .no-print, .vp, .copy, .go, .seg { display: none !important }
+  .card, .btn { box-shadow: none }
+  .card { border: 1.5px solid var(--line); border-radius: 12px }
+  h1 { font-size: 28pt } h2 { font-size: 13.5pt; color: var(--sky); text-shadow: none } h3 { font-size: 11.5pt }
+  .note { color: var(--muted); max-width: none }
+  h1, .role, .btn.main, .shot .play span { text-shadow: none }   /* a shadow would be stored as a second copy of the text */
+  .sec { gap: 0.4rem }
+  .sec > header { break-after: avoid; gap: 0.1rem }
+
+  /* page 1: who I am, the match with the role, experience, skills */
+  .hero { order: 1; grid-template-columns: minmax(0, 1fr) 35%; gap: 1.1rem; background: linear-gradient(120deg, var(--sky), var(--sky2)); border-radius: 16px; padding: 1rem 1.1rem }
+  .hud { order: 2 } #s-role { order: 3 } #s-exp { order: 4 } .two { order: 5 }
+  .who { gap: 0.5rem }
+  .role { font-size: 12.5pt }
+  .sum { font-size: 9.6pt; max-width: none }
+  .hero-art { display: block; min-height: 12rem; border-radius: 12px; border: 3px solid #ffffff; background: var(--navy) var(--img) center / cover no-repeat }
+  .contact { gap: 0.3rem; margin-top: 0.2rem }
+  .pill { padding: 0.12rem 0.75rem; font-size: 8.6pt }
+  .links { gap: 0.3rem 0.4rem }
+  .btn { padding: 0.14rem 0.6rem 0.2rem; border-radius: 8px; font-size: 8.4pt; border: 1px solid var(--card-ledge) }
+  .btn.main { border-color: var(--green-d) } .btn.gold { border-color: var(--gold-d) }
+  .btn.print-only { display: inline-block }
+  .btn[data-url]::after { content: ": " attr(data-url) }   /* a printed link shows where it goes */
+  .hud { gap: 0.5rem } .hud div { padding: 0.35rem 0.75rem; border-radius: 10px; font-size: 8.2pt } .hud b { font-size: 16pt }
+  .match button { grid-template-columns: 1.4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: 0.2rem 0.9rem; padding: 0.3rem 0.75rem }
+  .match button + button { border-top-width: 1px }
+  .tick { width: 1.3rem; height: 1.3rem; font-size: 0.8rem; box-shadow: none }
+  .xp { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem }
+  .xp article { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.65rem; padding: 0.45rem 0.65rem }
+  .lv { width: 2.5rem; height: 2.5rem; box-shadow: none } .lv span { font-size: 1.15rem } .lv small { font-size: 0.5rem }
+  .two { grid-template-columns: 1.6fr 1fr; gap: 0.6rem; align-items: stretch }
+  .stack { padding: 0.55rem 0.75rem; gap: 0.35rem } .stack h2 { font-size: 12.5pt }
+  .chips { margin-top: 0.2rem; gap: 0.3rem } .chips li { padding: 0.1rem 0.55rem 0.14rem; box-shadow: none; border-radius: 7px; font-size: 8.4pt }
+
+  /* page 2: the work itself */
+  .work { display: flex; order: 6; break-before: page }
+  #s-games { order: 7 }
+  .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem }
+  .tile { display: block; text-decoration: none; color: var(--navy); line-height: 1.2 }
+  .tile i { display: block; aspect-ratio: 1; margin-bottom: 0.2rem; border-radius: 10px; background: var(--navy) var(--img) center / cover no-repeat }
+  .tile b { font-weight: 900; font-size: 9pt }
+  .tile span { font-weight: 700; font-size: 7.8pt; color: var(--muted) } .tile span::before { content: " · " }
+  .games { gap: 0.5rem }
+  .proj { grid-template-columns: 24% minmax(0, 1fr); gap: 0.9rem; padding: 0.6rem 0.75rem }
+  .shot { border-width: 2px; border-radius: 8px }
+  .shot .play span { font-size: 8pt; padding: 0.25rem 0.7rem 0.3rem; box-shadow: none }
+  .pinfo { gap: 0.3rem }
+  .facts span { font-size: 7.6pt }
+  /* each platform's steps become one run-in paragraph */
+  .tabs { gap: 0.2rem; align-items: stretch }
+  .tabpanel, .tabpanel[hidden] { display: block !important }
+  #gs-web { display: none !important }   /* the play link below covers the computer */
+  .tabpanel .label { display: inline; margin-right: 0.5em; color: var(--sky) }
+  .tabpanel p { display: inline }
+  .tabpanel ol { display: inline; padding: 0; counter-reset: step }
+  .tabpanel li { display: inline; counter-increment: step }
+  .tabpanel li::before { content: counter(step) ". "; font-weight: 800 }
+  .hero, .hud, .proj, .xp article, .match button, .stack, .tiles { break-inside: avoid }
+  .hit { outline: 0 }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar no-print">
+    <span class="label" data-tr="CV · Senior 3D Artist başvurusu">CV · Senior 3D Artist application</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lang-en" aria-pressed="true">EN</button>
+      <button id="lang-tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="who">
+      <h1>Mehmet Çetinkaya</h1>
+      <p class="role" data-tr="3D Artist ve Technical Artist · mobil oyun">3D Artist &amp; Technical Artist · mobile games</p>
+      <p class="sum" data-tr="Dört yıl mobil oyunlarda, 2024'ten beri TV animasyonunda çalışıyorum. Oyuna hazır 3D asset üretiyor ve motorda doğru görünmesini sağlıyorum: rig, hand-painted texture, Unity'de shader ve VFX.">Four years in mobile games, and in TV animation since 2024. I make <span class="nb">game-ready</span> 3D art and get it looking right in engine: rigging, <span class="nb">hand-painted</span> textures, and shaders and VFX in Unity.</p>
+      <div class="links">
+        <a class="btn gold print-only" href="https://mehmetrooki.github.io/cv/" data-url="mehmetrooki.github.io/cv" data-tr="3D modelli etkileşimli CV">Interactive CV with 3D models</a>
+        <a class="btn main" href="https://www.artstation.com/mehmet_rook" target="_blank" rel="noopener" data-url="artstation.com/mehmet_rook" data-tr="ArtStation portfolyosu">Portfolio on ArtStation</a>
+        <a class="btn" href="https://www.linkedin.com/in/mehmet-%C3%A7-7209a730b" target="_blank" rel="noopener" data-url="linkedin.com/in/mehmet-ç-7209a730b">LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/mehmetrook_art/" target="_blank" rel="noopener" data-url="instagram.com/mehmetrook_art">Instagram</a>
+      </div>
+      <div class="contact">
+        <span class="pill"><span id="c-mail">adnanmehmet00@gmail.com</span><button class="copy" data-copy="c-mail" data-tr="Kopyala">Copy</button></span>
+        <span class="pill plain" data-tr="İstanbul, Türkiye">Istanbul, Türkiye</span>
+      </div>
+    </div>
+
+    <div class="vp" id="showcase" aria-label="Showcase">
+      <div class="vp-top">
+        <div class="seg" role="group" aria-label="Category">
+          <button data-cat="character" aria-pressed="true" data-tr="Karakter">Character</button>
+          <button data-cat="environment" aria-pressed="false" data-tr="Çevre">Environment</button>
+          <button data-cat="vehicle" aria-pressed="false" data-tr="Araç">Vehicle</button>
+          <button data-cat="sprite" aria-pressed="false">2D Model</button>
+        </div>
+      </div>
+      <div class="stage">
+        <button class="arrow prev" id="g-prev" aria-label="Previous">‹</button>
+        <img id="g-img" src="img/g/c01.webp" alt="Piri">
+        <div class="sprite" id="g-sprite" hidden></div>
+        <model-viewer id="g-3d" hidden camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" shadow-intensity="0.9" exposure="1.1" touch-action="pan-y" alt=""></model-viewer>
+        <button class="arrow next" id="g-next" aria-label="Next">›</button>
+      </div>
+      <div class="vp-bot">
+        <div><b id="g-name">Piri</b><span class="from" id="g-from">RushCard</span></div>
+        <span class="from" id="g-hint" hidden data-tr="Döndürmek için sürükle">Drag to rotate</span>
+        <span class="count num" id="g-count">1 / 10</span>
+      </div>
+    </div>
+    <a class="hero-art print-only" href="https://mehmetrooki.github.io/cv/" style="--img:url(img/p/hero.jpg)" aria-label="Piri and the Perçin kart, rendered from the RushCard game models"></a>
+  </section>
+
+  <div class="hud">
+    <div><b class="num">30M</b><span data-tr="indirme · WeaponCraft Run">downloads · WeaponCraft Run</span></div>
+    <div><b class="num">50+</b><span data-tr="oyunda 3D ve animasyon">games with my 3D art and animation</span></div>
+    <div><b class="num">4</b><span data-tr="stüdyo · oyun ve animasyon">studios · games and animation</span></div>
+    <div><b class="num">3</b><span data-tr="kendi oyunum · ikisi oynanabilir">games of my own · two playable now</span></div>
+  </div>
+
+  <section class="sec" id="s-role">
+    <header>
+      <h2 data-tr="Pozisyon ne istiyor, ben nerede yaptım">What the role asks, and where I have done it</h2>
+      <p class="note no-print" data-tr="Bir satıra tıkla, ilgili bölüme gider.">Select a row to jump to the part of the CV that backs it up.</p>
+    </header>
+    <div class="match card" id="match">
+      <button data-go="xp-aden"><span class="tick">✓</span><span class="ask" data-tr="En az bir yayınlanmış oyunu olan profesyonel 3D oyun sanatçısı">Professional 3D game artist with at least one shipped game</span><span class="ev" data-tr="ADEN Games'te WeaponCraft Run: 30 milyon indirme. FauderField'da iki oyun daha soft launch gördü.">WeaponCraft Run at ADEN Games: 30 million downloads. Two more titles reached soft launch at FauderField.</span><span class="go">ADEN ↓</span></button>
+      <button data-go="showcase"><span class="tick">✓</span><span class="ask" data-tr="Oyun içi veya gerçek zamanlı bitmiş 3D işlerden güçlü bir portfolyo">A strong portfolio of finished in-game or real-time 3D work</span><span class="ev" data-tr="RushCard'ın pilotları, kartları ve pist parçaları; hepsi 3D olarak döndürülebilir: mehmetrooki.github.io/cv, ArtStation ve Sketchfab.">RushCard's pilots, karts and track props, all rotatable in 3D: mehmetrooki.github.io/cv, ArtStation and Sketchfab.</span><span class="go" data-tr="3D işler ↑">3D work ↑</span></button>
+      <button data-go="skills"><span class="tick">✓</span><span class="ask" data-tr="Blender, Maya veya 3ds Max ile Substance Painter'da ileri seviye">Highly skilled in Blender, Maya or 3ds Max, and Substance Painter</span><span class="ev" data-tr="Ana araçlarım Blender ve Substance Painter; motor olarak Unity.">Blender and Substance Painter are my main tools, with Unity as the engine.</span><span class="go" data-tr="Araçlar ↓">Tools ↓</span></button>
+      <button data-go="xp-mai"><span class="tick">✓</span><span class="ask" data-tr="Mobil, casual ve hybrid-casual deneyimi">Mobile, casual and hybrid-casual experience</span><span class="ev" data-tr="2021–2024 arası art arda üç mobil stüdyo: FauderField, MAI Games (hybrid ve casual), ADEN Games.">Three mobile studios in a row, 2021–2024: FauderField, MAI Games (hybrid and casual), ADEN Games.</span><span class="go">MAI ↓</span></button>
+      <button data-go="xp-fauder"><span class="tick">✓</span><span class="ask" data-tr="Hızlı prototipleme ve geri bildirimle iterasyon">Fast prototyping and iterating on feedback</span><span class="ev" data-tr="FauderField'da bir yılda 50'den fazla oyun.">More than 50 games in one year at FauderField.</span><span class="go">FauderField ↓</span></button>
+      <button data-go="skills"><span class="tick">✓</span><span class="ask" data-tr="Unity'de malzeme, ışık ve shader">Materials, lighting and shaders in Unity</span><span class="ev" data-tr="Dört yıllık technical artist çalışmamda Unity'de shader ve particle VFX geliştirme.">Shader and particle VFX development in Unity through four years as a technical artist.</span><span class="go" data-tr="Yetenekler ↓">Skills ↓</span></button>
+      <button data-go="skills"><span class="tick">✓</span><span class="ask" data-tr="Texture ve malzeme üretimi">Textures and materials</span><span class="ev" data-tr="Hand-painted texture üretimi.">Hand-painted texture production.</span><span class="go" data-tr="Yetenekler ↓">Skills ↓</span></button>
+      <button data-go="xp-dopamine"><span class="tick">✓</span><span class="ask" data-tr="Temel animasyon veya rig">Basic animation or rigging</span><span class="ev" data-tr="Rig ve animasyon: 3D Artist &amp; Animator olarak başladım, şimdi Kucho çizgi filminde çalışıyorum.">Rigging and animation: I started as a 3D Artist &amp; Animator and now work on the animated series Kucho.</span><span class="go">Kucho ↓</span></button>
+      <button data-go="p-rush"><span class="tick">✓</span><span class="ask" data-tr="Pazarlama ve UA videoları için 3D içerik">3D work for marketing and user-acquisition videos</span><span class="ev" data-tr="RushCard tanıtım fragmanı.">The RushCard announcement trailer.</span><span class="go">RushCard ↓</span></button>
+    </div>
+  </section>
+
+  <section class="sec" id="s-exp">
+    <header><h2 data-tr="Deneyim">Experience</h2></header>
+    <div class="xp">
+      <article class="card" id="xp-dopamine">
+        <div class="lv"><small data-tr="SEVİYE">LEVEL</small><span>4</span></div>
+        <div class="body"><div class="head"><h3>AI Head</h3><span class="co">Dopamine Fact</span><span class="yr num" data-tr="2024 – devam">2024 – present</span></div>
+          <p data-tr="Cartoon Network'te yayınlanan Kucho çizgi filminde teknik sanat.">Technical art on Kucho, an animated series airing on Cartoon Network.</p></div>
+      </article>
+      <article class="card" id="xp-aden">
+        <div class="lv"><small data-tr="SEVİYE">LEVEL</small><span>3</span></div>
+        <div class="body"><div class="head"><h3>3D Game Artist</h3><span class="co">ADEN Games</span><span class="yr num">2023 – 2024</span></div>
+          <p data-tr="30 milyon kez indirilen WeaponCraft Run oyununda technical artist.">Technical artist on WeaponCraft Run, a mobile game downloaded 30 million times.</p></div>
+      </article>
+      <article class="card" id="xp-mai">
+        <div class="lv"><small data-tr="SEVİYE">LEVEL</small><span>2</span></div>
+        <div class="body"><div class="head"><h3>3D Game Artist</h3><span class="co">MAI Games</span><span class="yr num">2022 – 2023</span></div>
+          <p data-tr="Hybrid-casual ve casual mobil oyunlarda technical artist.">Technical artist on hybrid-casual and casual mobile games.</p></div>
+      </article>
+      <article class="card" id="xp-fauder">
+        <div class="lv"><small data-tr="SEVİYE">LEVEL</small><span>1</span></div>
+        <div class="body"><div class="head"><h3>3D Artist &amp; Animator</h3><span class="co">FauderField Studio</span><span class="yr num">2021 – 2022</span></div>
+          <p data-tr="50'den fazla oyunun 3D modelleme ve animasyonu. İkisi soft launch gördü.">3D art and animation for more than 50 games. Two of them soft-launched.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="s-games">
+    <header>
+      <h2 data-tr="Kendi oyunlarım">My own games</h2>
+      <p class="note" data-tr="İş dışında tek başıma geliştirdiğim üç oyun. İkisi şu an herkese açık, indirip oynayabilirsiniz.">Three games I build on my own outside work. Two are public now: download and play them.</p>
+    </header>
+    <div class="games">
+
+    <article class="proj card" id="p-rush">
+      <a class="shot" href="https://lnkd.in/p/dfGN5Hsn" target="_blank" rel="noopener" aria-label="RushCard trailer">
+        <img src="img/rush_poster.jpg" alt="RushCard: a kart on a coastal track at dusk">
+        <span class="play"><span data-tr="▶ Fragmanı izle">▶ Watch the trailer</span></span>
+      </a>
+      <div class="pinfo">
+        <h3>RushCard</h3>
+        <p data-tr="Kart yarışı. Kendi kartını kur, her birinin kendi kupası olan 13 bölgede 39 pistte yarış. Drift, turbo, eşyalar, 13 bölümlük anlatımlı Hikâye Modu ve dört kişiye kadar yerel oyun.">Kart racer. Build your own kart and race 39 tracks across 13 regions, each with its own cup. Drift, turbo, items, a narrated Story Mode in 13 chapters, and local play for up to four.</p>
+        <div class="facts num"><span>Unreal Engine 5.8 · C++</span><span data-tr="13 bölge · 39 pist">13 regions · 39 tracks</span><span data-tr="10 pilot · 20 kart">10 drivers · 20 karts</span><span data-tr="Windows · Steam ve mobil duyuruldu">Windows · Steam and mobile announced</span></div>
+        <div class="tabs">
+          <div class="seg no-print" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="rush-win">Windows</button>
+            <button role="tab" aria-selected="false" data-tab="rush-req" data-tr="Gereksinimler">Requirements</button>
+          </div>
+          <div class="tabpanel" id="rush-win">
+            <p class="print-only label">Windows</p>
+            <ol>
+              <li data-tr="KiyiVardiyasi.exe dosyasını indir (küçük bir indirici).">Download KiyiVardiyasi.exe (a small launcher).</li>
+              <li data-tr="Çalıştır. Windows uyarırsa: Ek bilgi → Yine de çalıştır (program imzasız).">Run it. If Windows warns: More info → Run anyway (the launcher is unsigned).</li>
+              <li data-tr="Oyun (yaklaşık 3,3 GB) kendiliğinden iner, kurulur ve açılır.">The game (about 3.3 GB) downloads, installs and starts by itself.</li>
+            </ol>
+          </div>
+          <div class="tabpanel" id="rush-req" hidden>
+            <p class="print-only label" data-tr="Gereksinimler">Requirements</p>
+            <p data-tr="Windows 10 / 11, 64 bit. DirectX 12 destekli ekran kartı (GTX 1060 / RX 580 veya üstü). Yaklaşık 8 GB boş alan. Oyun içindeki adı Shore Shift (Kıyı Vardiyası); arayüz İngilizce, altyazı Türkçe veya İngilizce.">Windows 10 / 11, 64-bit. A DirectX 12 graphics card (GTX 1060 / RX 580 or newer). About 8 GB free space. The in-game title is Shore Shift (Kıyı Vardiyası); interface in English, subtitles in English or Turkish.</p>
+          </div>
+          <div class="links">
+            <a class="btn main" href="https://github.com/mehmetrooki/RushCard-Oyun/releases/latest/download/KiyiVardiyasi.exe" target="_blank" rel="noopener" data-url="github.com/mehmetrooki/RushCard-Oyun/releases" data-tr="Windows için indir">Download for Windows</a>
+            <a class="btn gold no-print" href="https://lnkd.in/p/dfGN5Hsn" target="_blank" rel="noopener" data-url="lnkd.in/p/dfGN5Hsn" data-tr="Fragman">Trailer</a>
+            <a class="btn no-print" href="https://github.com/mehmetrooki/RushCard-Oyun/releases" target="_blank" rel="noopener" data-tr="Tüm sürümler">All versions</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj card" id="p-ghost">
+      <a class="shot" href="https://mehmetrooki.github.io/ghost-survival/" target="_blank" rel="noopener" aria-label="Ghost Survival">
+        <img src="img/gs_play.jpg" alt="Ghost Survival: a hero surrounded by ghosts in a stone crypt">
+      </a>
+      <div class="pinfo">
+        <h3>Ghost Survival</h3>
+        <p data-tr="Telefonlar için karanlık fantastik hayatta kalma oyunu. Gece bitene kadar dayan: otomatik saldıran silahlar, kahramanlar, arkana kartları, dikey ve yatay dokunmatik kontrol.">Dark fantasy survival for phones. Last until the night is over: auto-attacking weapons, heroes, arcana cards, and touch controls for portrait and landscape.</p>
+        <div class="facts num"><span>Unity 6 · 2D</span><span>v1.29</span><span data-tr="113 kahraman">113 heroes</span><span data-tr="Android · iPhone · tarayıcı">Android · iPhone · browser</span><span>EN · TR</span></div>
+        <div class="tabs">
+          <div class="seg no-print" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="gs-and">Android</button>
+            <button role="tab" aria-selected="false" data-tab="gs-ios">iPhone</button>
+            <button role="tab" aria-selected="false" data-tab="gs-web" data-tr="Bilgisayar">Computer</button>
+          </div>
+          <div class="tabpanel" id="gs-and">
+            <p class="print-only label">Android</p>
+            <ol>
+              <li data-tr="Telefonda oyun sayfasını aç: mehmetrooki.github.io/ghost-survival">Open the game page on the phone: mehmetrooki.github.io/ghost-survival</li>
+              <li data-tr="“Android için indir”e dokun; APK iner (259 MB).">Tap “Download for Android”; the APK downloads (259 MB).</li>
+              <li data-tr="İnen dosyayı aç ve Yükle'ye dokun. Telefon sorarsa tarayıcıya yükleme izni ver.">Open the downloaded file and tap Install. If the phone asks, allow installs from the browser.</li>
+            </ol>
+          </div>
+          <div class="tabpanel" id="gs-ios" hidden>
+            <p class="print-only label">iPhone</p>
+            <ol>
+              <li data-tr="Oyun sayfasını Safari'de aç: mehmetrooki.github.io/ghost-survival">Open the game page in Safari: mehmetrooki.github.io/ghost-survival</li>
+              <li data-tr="“Oyna”ya dokun. Kurulum gerekmez; ilk açılışta yaklaşık 102 MB iner.">Tap “Play”. Nothing to install; the first start downloads about 102 MB.</li>
+              <li data-tr="Uygulama gibi saklamak için: Paylaş → Ana Ekrana Ekle.">To keep it like an app: Share → Add to Home Screen.</li>
+            </ol>
+          </div>
+          <div class="tabpanel" id="gs-web" hidden>
+            <p class="print-only label" data-tr="Bilgisayar">Computer</p>
+            <ol>
+              <li data-tr="Oyun sayfasını herhangi bir tarayıcıda aç.">Open the game page in any browser.</li>
+              <li data-tr="“Tarayıcıda oyna”ya tıkla. Hareket: WASD veya ok tuşları.">Click “Play in browser”. Move with WASD or the arrow keys.</li>
+            </ol>
+          </div>
+          <div class="links">
+            <a class="btn main" href="https://mehmetrooki.github.io/ghost-survival/" target="_blank" rel="noopener" data-url="mehmetrooki.github.io/ghost-survival" data-tr="Oyna veya kur">Play or install</a>
+            <a class="btn gold" href="https://github.com/mehmetrooki/ghost-survival/releases/latest/download/GhostSurvival.apk" target="_blank" rel="noopener" data-tr="APK'yı doğrudan indir">Download the APK directly</a>
+            <a class="btn no-print" href="https://github.com/mehmetrooki/ghost-survival/releases" target="_blank" rel="noopener" data-tr="Tüm sürümler">All versions</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj card" id="p-kiyi">
+      <div class="shot">
+        <img src="img/kiyi_b.jpg" alt="Kıyı Sanatoryumu: a wooden double door seen through a body camera">
+      </div>
+      <div class="pinfo">
+        <h3>Kıyı Sanatoryumu</h3>
+        <p data-tr="Birinci şahıs hayatta kalma korku oyunu. Kamera bir gövde kamerası gibi davranır: her adımda sarsılır, nefesle titrer. 6 bölge, 49 alan, 34 senaryolu korkutma; Hikâye modu ve yaratıksız Bulmaca modu.">First-person survival horror. The camera behaves like a body cam: it shakes with every step and trembles with each breath. 6 zones, 49 areas and 34 scripted scares, with a Story mode and a creature-free Puzzle mode.</p>
+        <div class="facts num"><span>Unreal Engine 5.8 · C++</span><span>v1.4</span><span>Windows</span></div>
+        <p class="note" data-tr="Windows sürümü istek üzerine paylaşılır.">The Windows build is available on request.</p>
+      </div>
+    </article>
+
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="stack card" id="skills">
+      <h2 data-tr="Yetenekler">Skills</h2>
+      <div><p class="label" data-tr="3D ve teknik sanat">3D and technical art</p>
+        <ul class="chips">
+          <li data-tr="3D modelleme">3D modelling</li><li data-tr="Animasyon">Animation</li><li>Rigging</li><li data-tr="Hand-painted texture">Hand-painted textures</li><li data-tr="Unity shader geliştirme">Unity shader development</li><li>Particle VFX</li><li data-tr="Kompozit">Compositing</li>
+        </ul></div>
+      <div><p class="label" data-tr="Araçlar">Tools</p>
+        <ul class="chips"><li>Blender</li><li>Substance Painter</li><li>Unity</li><li>After Effects</li><li>ComfyUI</li><li>Unreal Engine 5</li></ul></div>
+    </div>
+    <div class="stack card">
+      <h2 data-tr="Eğitim">Education</h2>
+      <div>
+        <p class="strong" data-tr="İstanbul Gelişim Üniversitesi">Istanbul Gelişim University</p>
+        <p data-tr="Ön lisans">Associate Degree</p>
+        <p class="num">2018 – 2020</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec work print-only" id="s-work">
+    <header>
+      <h2 data-tr="RushCard'dan 3D işler">3D work from RushCard</h2>
+      <p class="note" data-tr="Oyun modellerinden alınmış renderlar. Birine tıkla, 3D olarak açılır; hepsini web CV'de döndürebilirsin: mehmetrooki.github.io/cv">Renders of the game models. Click one to open it in 3D, or rotate them all on the web CV: mehmetrooki.github.io/cv</p>
+    </header>
+    <div class="tiles">
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-pilot-piri-2f217eade6464b7ba9392f50a3a62511" style="--img:url(img/p/piri.jpg)"><i></i><b>Piri</b><span data-tr="Pilot">Pilot</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-pilot-poyra-d7484f89e062493dbb7bb94c28580f55" style="--img:url(img/p/poyra.jpg)"><i></i><b>Poyra</b><span data-tr="Pilot">Pilot</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-pilot-misket-e2155675c2784e4492f401a7e8276d2f" style="--img:url(img/p/misket.jpg)"><i></i><b>Misket</b><span data-tr="Pilot">Pilot</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-env-ayaz-kapisi-8949eac646ac4f95866c8bb053bb78e6" style="--img:url(img/p/gate.jpg)"><i></i><b data-tr="Ayaz Kapısı">Start gate</b><span data-tr="Parça">Prop</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-env-hava-gemisi-kulesi-1ea4062fc42949518c7cdb132b25cded" style="--img:url(img/p/airship.jpg)"><i></i><b data-tr="Hava Gemisi Kulesi">Airship tower</b><span data-tr="Parça">Prop</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-kart-percin-0c28c0c3f1fa46ebbc0906ea79e7cabd" style="--img:url(img/p/percin.jpg)"><i></i><b>Perçin</b><span data-tr="Kart">Kart</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-kart-duba-e2be73343cb54f29aa7e31c4b1d2ee76" style="--img:url(img/p/duba.jpg)"><i></i><b>Duba</b><span data-tr="Kart">Kart</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-kart-kanat-izi-f5b2b79597c64b5db78ceb13fbe73a0c" style="--img:url(img/p/kanat.jpg)"><i></i><b>Kanat İzi</b><span data-tr="Kart">Kart</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-kart-renk-akintisi-c5d0720733f44670be807c63b2278eda" style="--img:url(img/p/renk.jpg)"><i></i><b>Renk Akıntısı</b><span data-tr="Kart">Kart</span></a>
+      <a class="tile" href="https://sketchfab.com/3d-models/rushcard-env-dev-dokum-potasi-6ea1d1127ba0452da50e00588525ef63" style="--img:url(img/p/crucible.jpg)"><i></i><b data-tr="Dev Döküm Potası">Foundry crucible</b><span data-tr="Parça">Prop</span></a>
+    </div>
+    <p class="note" data-tr="Süreç: AI destekli konsept ve taban modeller (Tripo); ardından Blender'da temizlik, parçalara ayırma ve rig; Unreal Engine 5'te kurulum.">Process: AI-assisted concepts and base models (Tripo); cleanup, part separation and rigging in Blender; setup in Unreal Engine 5.</p>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer-umd.min.js"></script>
+<script>
+// ---------- language ----------
+const tr = [...document.querySelectorAll('[data-tr]')];
+tr.forEach(e => e.dataset.en = e.innerHTML);
+function setLang(l) {
+  tr.forEach(e => e.innerHTML = e.dataset[l]);
+  document.documentElement.lang = l;
+  document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
+  document.getElementById('lang-tr').setAttribute('aria-pressed', l === 'tr');
+  try { localStorage.setItem('cv-lang', l) } catch (e) {}
+}
+document.getElementById('lang-en').onclick = () => setLang('en');
+document.getElementById('lang-tr').onclick = () => setLang('tr');
+let saved = null; try { saved = localStorage.getItem('cv-lang') } catch (e) {}
+if (location.hash === '#tr' || (location.hash !== '#en' && saved === 'tr')) setLang('tr');
+
+// ---------- copy ----------
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const el = document.getElementById(b.dataset.copy), done = () => {
+    const was = b.innerHTML; b.textContent = '✓'; setTimeout(() => b.innerHTML = was, 1200) };
+  const select = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r) };
+  try { navigator.clipboard.writeText(el.textContent).then(done, select) } catch (e) { select() }
+});
+
+// ---------- tabs ----------
+document.querySelectorAll('[role="tablist"]').forEach(list => {
+  const tabs = [...list.querySelectorAll('[data-tab]')];
+  tabs.forEach(t => t.onclick = () => tabs.forEach(o => {
+    o.setAttribute('aria-selected', o === t);
+    document.getElementById(o.dataset.tab).hidden = o !== t;
+  }));
+});
+
+// ---------- quest rows: jump to the evidence ----------
+const rows = [...document.querySelectorAll('#match button')];
+rows.forEach(r => r.onclick = () => {
+  rows.forEach(o => o.setAttribute('aria-pressed', o === r));
+  document.querySelectorAll('.hit').forEach(h => h.classList.remove('hit'));
+  const t = document.getElementById(r.dataset.go);
+  t.classList.add('hit'); t.scrollIntoView({ block: 'center' });
+});
+
+// ---------- showcase: characters, environments and karts from RushCard, sprites from Ghost Survival ----------
+const pad = n => String(n).padStart(2, '0');
+// each RushCard model has a still (shown at once) and a 3D file that replaces it when loaded
+const rush = (names, pre, m) => names.map((n, i) => ({ n, img: 'img/g/' + pre + pad(i + 1) + '.webp', src: 'img/m/' + m + pad(i + 1) + '.txt', from: 'RushCard', glb: true }));
+const ghost = (ids, pre, label) => ids.map(id => ({ n: label + ' ' + id, src: 'img/g/' + pre + id + '.png', from: 'Ghost Survival', sheet: true }));
+const G = {
+  character: rush(['Piri', 'Poyra', 'Çentik', 'İsli', 'Misket', 'Gürlek', 'Yama', 'Vira', 'Zehra', 'Mavna'], 'c', 'k'),
+  // five track props per section, as real 3D models: gate, road, sign, item box, landmark
+  environment: [
+    ['Ayaz Sırtı', 'as', [['001', 'Ayaz Kapısı'], ['003', 'Buzlu Taş Yol'], ['008', 'Yön Tabelası'], ['010', 'Buz Kristali Eşya Kutusu'], ['020', 'Dev Boynuzlu Kafatası']]],
+    ['Bulut Adaları', 'ba', [['001', 'Yel Kapısı'], ['003', 'Gök Taşı Yol'], ['008', 'Pervaneli Ok Tabela'], ['010', 'Bulut Sandığı'], ['020', 'Hava Gemisi Kulesi']]],
+    ['Derin Maden', 'dm', [['001', 'Maden Ağzı Kemeri'], ['003', 'Kayrak Taş Yol'], ['008', 'Maden Tabelası'], ['010', 'Cevher Sandığı'], ['021', 'Dev Su Pompası Çarkı']]],
+    ['Kor Ocağı', 'ko', [['001', 'Örs Kemeri'], ['003', 'Obsidyen Yol'], ['008', 'Örs Ok Tabelası'], ['010', 'Kor Eşya Kutusu'], ['021', 'Dev Döküm Potası']]],
+    ['Kum Kanyonu', 'kk', [['001', 'Güneş Kapısı'], ['003', 'Kumtaşı Yol'], ['008', 'Güneş Oklu Tabela'], ['010', 'Güneş Sandığı'], ['020', 'Basamaklı Güneş Tapınağı']]]
+  ].flatMap(([sec, pre, items]) => items.map(([id, n]) => ({ n, src: 'img/m/' + pre + '_' + id + '.txt', from: 'RushCard · ' + sec, glb: true }))),
+  vehicle: rush(['Perçin', 'Kıskaç', 'Palamar', 'Duba', 'Kumpas', 'Katman', 'Mercek', 'Kanat İzi', 'Şamandıra', 'Volan', 'Çığ Canı', 'Kaya Kızağı', 'Renk Akıntısı', 'Kırkyama', 'Flama', 'İlmek', 'Fitil', 'Cep Saati', 'Rıhtım', 'Basınç'], 'v', 'a'),
+  sprite: [...ghost(['001', '008', '021', '030', '045', '052'], 'h', 'Hero'), ...ghost(['001', '004', '006', '022', '039', '057', '077', '091'], 'm', 'Monster')]
+};
+let cat = 'character'; const at = { character: 0, environment: 0, vehicle: 0, sprite: 0 };
+const gImg = document.getElementById('g-img'), gSpr = document.getElementById('g-sprite'), g3d = document.getElementById('g-3d');
+// models ship as base64 text beside the page (the host serves no .glb); decode once into a blob URL
+const glbUrls = {};
+function loadGlb(src) {
+  return glbUrls[src] || (glbUrls[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(t => {
+    const b = atob(t.trim()), u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return URL.createObjectURL(new Blob([u], { type: 'model/gltf-binary' }));
+  }));
+}
+function show() {
+  const list = G[cat], it = list[at[cat]];
+  gImg.hidden = !it.img; gSpr.hidden = !it.sheet; g3d.hidden = !it.glb;
+  document.getElementById('g-hint').hidden = !it.glb;
+  if (it.img) { gImg.src = it.img; gImg.alt = it.n }
+  if (it.sheet) gSpr.style.backgroundImage = 'url(' + it.src + ')';
+  if (it.glb) {
+    g3d.setAttribute('alt', it.n); g3d.removeAttribute('src');
+    loadGlb(it.src).then(u => { if (G[cat][at[cat]] === it) g3d.setAttribute('src', u) })
+      // no 3D here: the still stays for models that have one
+      .catch(() => { if (G[cat][at[cat]] === it) { g3d.hidden = true; document.getElementById('g-hint').hidden = true } });
+  }
+  document.getElementById('g-name').textContent = it.n;
+  document.getElementById('g-from').textContent = it.from;
+  document.getElementById('g-count').textContent = (at[cat] + 1) + ' / ' + list.length;
+}
+g3d.addEventListener('load', () => { if (G[cat][at[cat]].glb) gImg.hidden = true });
+const step = d => { at[cat] = (at[cat] + d + G[cat].length) % G[cat].length; show() };
+document.getElementById('g-prev').onclick = () => step(-1);
+document.getElementById('g-next').onclick = () => step(1);
+document.getElementById('showcase').onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1) };
+const cats = [...document.querySelectorAll('[data-cat]')];
+cats.forEach(b => b.onclick = () => { cats.forEach(o => o.setAttribute('aria-pressed', o === b)); cat = b.dataset.cat; show() });
+show();
+</script>
+
+</body>
+</html>
