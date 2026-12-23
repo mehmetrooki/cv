@@ -145,7 +145,7 @@ button { font: inherit; color: inherit; cursor: pointer }
 .games { display: flex; flex-direction: column; gap: 1.2rem }
 .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; padding: 1.2rem; scroll-margin-top: 1.5rem }
 .shot { position: relative; display: block; border-radius: 16px; overflow: hidden; align-self: start; aspect-ratio: 16 / 9; max-width: 100%; background: var(--navy); border: 4px solid var(--navy) }
-.shot img { width: 100%; height: 100%; object-fit: cover; display: block }
+.shot img, .shot video { width: 100%; height: 100%; object-fit: cover; display: block }
 .shot .play { position: absolute; inset: 0; display: grid; place-items: center }
 .shot .play span { background: linear-gradient(var(--green-l), var(--green)); color: #ffffff; text-shadow: 0 2px 0 var(--green-d); font: 400 1.15rem var(--display); padding: 0.6rem 1.2rem 0.7rem; border-radius: 999px; box-shadow: inset 0 -4px 0 var(--green-d), 0 4px 0 rgba(0,0,0,0.4) }
 .pinfo { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0 }
@@ -227,6 +227,7 @@ button { font: inherit; color: inherit; cursor: pointer }
   .games { gap: 0.5rem }
   .proj { grid-template-columns: 24% minmax(0, 1fr); gap: 0.9rem; padding: 0.6rem 0.75rem }
   .shot { border-width: 2px; border-radius: 8px }
+  .shot.print-only { display: block }   /* paper gets the poster, linked to the video */
   .shot .play span { font-size: 8pt; padding: 0.25rem 0.7rem 0.3rem; box-shadow: none }
   .pinfo { gap: 0.3rem }
   .facts span { font-size: 7.6pt }
@@ -357,8 +358,11 @@ button { font: inherit; color: inherit; cursor: pointer }
     <div class="games">
 
     <article class="proj card" id="p-rush">
-      <a class="shot" href="https://lnkd.in/p/dfGN5Hsn" target="_blank" rel="noopener" aria-label="RushCard trailer">
-        <img src="img/rush_poster.jpg" alt="RushCard: a kart on a coastal track at dusk">
+      <div class="shot no-print">
+        <video controls playsinline preload="none" poster="img/shoreshift.jpg" src="video/shore-shift-together.mp4" aria-label="Shore Shift trailer"></video>
+      </div>
+      <a class="shot print-only" href="https://mehmetrooki.github.io/cv/video/shore-shift-together.mp4" aria-label="Shore Shift trailer">
+        <img src="img/shoreshift.jpg" alt="Shore Shift: a kart racing through a harbour town">
         <span class="play"><span data-tr="▶ Fragmanı izle">▶ Watch the trailer</span></span>
       </a>
       <div class="pinfo">
@@ -384,7 +388,7 @@ button { font: inherit; color: inherit; cursor: pointer }
           </div>
           <div class="links">
             <a class="btn main" href="https://github.com/mehmetrooki/RushCard-Oyun/releases/latest/download/KiyiVardiyasi.exe" target="_blank" rel="noopener" data-url="github.com/mehmetrooki/RushCard-Oyun/releases" data-tr="Windows için indir">Download for Windows</a>
-            <a class="btn gold no-print" href="https://lnkd.in/p/dfGN5Hsn" target="_blank" rel="noopener" data-url="lnkd.in/p/dfGN5Hsn" data-tr="Fragman">Trailer</a>
+            <a class="btn gold no-print" href="https://mehmetrooki.github.io/cv/video/shore-shift-together.mp4" target="_blank" rel="noopener" data-tr="Fragmanı tam ekran aç">Open the trailer full screen</a>
             <a class="btn no-print" href="https://github.com/mehmetrooki/RushCard-Oyun/releases" target="_blank" rel="noopener" data-tr="Tüm sürümler">All versions</a>
           </div>
         </div>
